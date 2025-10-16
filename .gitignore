@@ -1,0 +1,13 @@
+# Abaikan file .env
+.env
+
+# Abaikan folder bawaan Docker
+**/node_modules/
+**/__pycache__/
+
+# Abaikan file sementara / cache
+*.log
+.DS_Store
+
+# Abaikan file VS Code (kalau kamu pakai VS Code)
+.vscode/
