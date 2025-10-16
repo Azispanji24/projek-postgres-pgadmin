@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  postgres_Azis:
+    image: postgres:15
+    container_name: postgres_Azis
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - '22040:5432'
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  pgadmin_Azis:
+    image: dpage/pgadmin4
+    container_name: pgadmin_Azis
+    restart: always
+    env_file:
+      - .env
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+    ports:
+      - '44040:80'
+    depends_on:
+      - postgres_Azis
+
+volumes:
+  pg_data:
